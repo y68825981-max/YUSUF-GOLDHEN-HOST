@@ -3,41 +3,107 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#080808">
 <title>YUSUF GOLDHEN HOST</title>
+
 <style>
-*{box-sizing:border-box}
-body{
-margin:0;background:#080808;color:white;
-font-family:Arial;text-align:center;padding:25px;
+* {
+  box-sizing: border-box;
 }
-h1{color:#e8bd42;font-size:30px;margin-top:45px}
-p{color:#aaa}
-.panel{
-max-width:450px;margin:35px auto;
-padding:25px;background:#151515;
-border:1px solid #c49b32;border-radius:18px;
+
+body {
+  margin: 0;
+  padding: 25px;
+  background: #080808;
+  color: white;
+  font-family: Arial, sans-serif;
+  text-align: center;
 }
-.item{
-padding:18px;margin:15px 0;
-border:1px solid #c49b32;
-border-radius:10px;color:#f3cb56;
-background:#211d12;font-size:18px;
+
+h1 {
+  color: #e8bd42;
+  font-size: 30px;
+  margin-top: 45px;
 }
-footer{color:#777;margin-top:40px}
+
+.subtitle {
+  color: #aaa;
+}
+
+.panel {
+  max-width: 450px;
+  margin: 35px auto;
+  padding: 25px;
+  background: #151515;
+  border: 1px solid #c49b32;
+  border-radius: 18px;
+}
+
+.item {
+  padding: 18px;
+  margin: 15px 0;
+  border: 1px solid #c49b32;
+  border-radius: 10px;
+  color: #f3cb56;
+  background: #211d12;
+  font-size: 18px;
+}
+
+.status {
+  color: #70d69a;
+  margin-top: 20px;
+  font-size: 14px;
+}
+
+footer {
+  color: #777;
+  margin-top: 40px;
+  font-size: 13px;
+}
 </style>
 </head>
+
 <body>
+
 <h1>YUSUF GOLDHEN</h1>
-<p>PLAYSTATION 4 HOST</p>
+<p class="subtitle">PLAYSTATION 4 HOST</p>
+
 <div class="panel">
-<h2>PS4 PRO</h2>
-<p>FIRMWARE 11.00</p>
-<div class="item">GoldHEN</div>
-<div class="item">Payloads</div>
-<div class="item">Tools</div>
-<div class="item">System Information</div>
+
+  <h2>PS4 PRO</h2>
+  <p>FIRMWARE 11.00</p>
+
+  <div class="item">GoldHEN</div>
+  <div class="item">Payloads</div>
+  <div class="item">Tools</div>
+  <div class="item">System Information</div>
+
+  <p class="status" id="status">
+    HOST READY
+  </p>
+
 </div>
-<footer>Created by YUSUF</footer>
+
+<footer>
+Created by YUSUF
+</footer>
+
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./service-worker.js")
+      .then(() => {
+        document.getElementById("status").textContent =
+          "OFFLINE CACHE READY";
+      })
+      .catch(() => {
+        document.getElementById("status").textContent =
+          "HOST READY";
+      });
+  });
+}
+</script>
+
 </body>
 </html>
